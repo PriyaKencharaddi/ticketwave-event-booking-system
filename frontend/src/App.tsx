@@ -958,15 +958,17 @@ export default function App() {
                   </div>
 
                   <div className="pass-access-panel">
-                    <span className="pass-access-label">Studio Access</span>
-                    <strong>
-                      {regRole === 'ADMIN' && authTab === 'register' ? 'Organizer workspace' : '3D venue experience'}
-                    </strong>
-                    <p>Explore events, choose seats, and keep your bookings in one place.</p>
+                    <span className="pass-access-label">✦ Your next core memory</span>
+                    <strong>{regRole === 'ADMIN' && authTab === 'register' ? 'Run the show.' : 'Tap in. Catch the vibe.'}</strong>
+                    <p>
+                      {regRole === 'ADMIN' && authTab === 'register'
+                        ? 'Create moments people will post about.'
+                        : 'Find your people, claim your seat, and make the night count.'}
+                    </p>
                     <div className="pass-access-features">
-                      <span>Live events</span>
-                      <span>Seat selection</span>
-                      <span>My bookings</span>
+                      <span>✦ Live drops</span>
+                      <span>🎟️ Seat hunt</span>
+                      <span>⚡ Easy entry</span>
                     </div>
                   </div>
                 </div>
