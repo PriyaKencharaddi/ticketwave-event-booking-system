@@ -109,6 +109,7 @@ export default function App() {
       localStorage.setItem('ticketwave_token', res.token);
       localStorage.setItem('ticketwave_user', JSON.stringify(res.user));
       setUser(res.user);
+      setActiveTab('venue');
       setAuthModalOpen(false);
       notify(`Signed in as ${res.user.name}`);
     } catch (err: any) {
