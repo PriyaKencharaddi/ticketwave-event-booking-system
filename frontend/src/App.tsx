@@ -117,6 +117,21 @@ export default function App() {
     }
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem('ticketwave_token');
+    localStorage.removeItem('ticketwave_user');
+    setUser(null);
+    setBookings([]);
+    setSelectedSeats([]);
+    setTicketQty(1);
+    setActiveTab('venue');
+    setAuthTab('login');
+    setAuthForm({ name: '', email: '', password: '' });
+    setAuthError('');
+    setAuthModalOpen(true);
+    notify('You have been logged out.');
+  };
+
   const selectedEvent = events.find((e) => e.id === selectedEventId) || events[0];
 
   const handleToggle3DSeat = (seat: SeatBlock) => {
@@ -320,8 +335,8 @@ export default function App() {
               <span>{user ? user.name : 'Guest'}</span>
               <span className="role-tag">{user ? user.role : 'SIGN IN'}</span>
             </div>
-            <button className="switch-btn" onClick={() => setAuthModalOpen(true)}>
-              Switch Account
+            <button className="switch-btn" onClick={handleLogout}>
+              Logout
             </button>
           </div>
         </div>
