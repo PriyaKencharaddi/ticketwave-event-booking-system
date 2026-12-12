@@ -956,6 +956,19 @@ export default function App() {
                       {authForm.email || 'your@email.com'}
                     </p>
                   </div>
+
+                  <div className="pass-access-panel">
+                    <span className="pass-access-label">Studio Access</span>
+                    <strong>
+                      {regRole === 'ADMIN' && authTab === 'register' ? 'Organizer workspace' : '3D venue experience'}
+                    </strong>
+                    <p>Explore events, choose seats, and keep your bookings in one place.</p>
+                    <div className="pass-access-features">
+                      <span>Live events</span>
+                      <span>Seat selection</span>
+                      <span>My bookings</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div
