@@ -774,7 +774,7 @@ export default function App() {
         </section>
       )}
 
-      {/* INTERACTIVE VIP PASS & 3D ARENA ENTRANCE OVERLAY */}
+      {/* AUTHENTICATION OVERLAY */}
       {authModalOpen && (
         <div className="auth-screen-overlay">
           <div className="auth-box-wrap">
@@ -789,16 +789,7 @@ export default function App() {
               }}
             >
               <div className="brand-group">
-                <div className="brand-icon">TW</div>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <strong style={{ fontSize: 17 }}>TicketWave</strong>
-                    <span className="studio-pill">VIP Box Office Entrance</span>
-                  </div>
-                  <p style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-                    Sign in or mint a new VIP Arena Pass (INR &#8377;)
-                  </p>
-                </div>
+                <strong style={{ fontSize: 17 }}>TicketWave</strong>
               </div>
               {user && (
                 <button type="button" className="switch-btn" onClick={() => setAuthModalOpen(false)}>
