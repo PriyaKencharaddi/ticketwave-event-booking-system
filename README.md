@@ -32,9 +32,14 @@ Full-stack **Event Ticket Booking System** built with **Node.js, TypeScript, Exp
 - **How I Used AI:**
   - Designed the layered REST API architecture (Services, Controllers, Middlewares) and SQLite Prisma schema with unique `eventCode` constraints and atomic booking transactions.
   - Generated Jest + Supertest TDD test suites covering auth, RBAC, multi-criteria search, whole-number ticket validation, and seat restoration upon cancellation.
-  - Converted the TicketWave 3D Studio amphitheater interface (360° orbitable HTML5 3D canvas, VIP/Section B1/General tier selector, VIP Box Office Entrance, and Holographic Ticket Pass modal) into React + TypeScript components connected to the live Express API.
+- Converted the TicketWave 3D Studio amphitheater interface (360° orbitable HTML5 3D canvas, VIP/Section B1/General tier selector, digital entry pass, and Holographic Ticket Pass modal) into React + TypeScript components connected to the live Express API.
 - **Reflection:** AI accelerated scaffolding, 3D canvas projection math, and edge-case test generation while keeping full human oversight over TDD Red-Green-Refactor commits and business logic verification.
 
 ## Verification
 
 The backend test report is available in [TEST_REPORT.md](TEST_REPORT.md). The last verified run passed all 11 API tests, including authentication, authorization, unique event-code validation, upcoming-event filtering, ticket validation, authoritative price calculation, and cancellation seat restoration. The frontend production build also completes successfully with `npm run build`.
+
+## Screenshots
+
+- [Desktop authentication screen](screenshots/01-authentication-screen.png)
+- [Tablet authentication screen](screenshots/02-authentication-tablet.png)
