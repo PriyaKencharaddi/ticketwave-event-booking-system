@@ -39,6 +39,10 @@ Full-stack **Event Ticket Booking System** built with **Node.js, TypeScript, Exp
 
 The backend test report is available in [TEST_REPORT.md](TEST_REPORT.md). The last verified run passed all 11 API tests, including authentication, authorization, unique event-code validation, upcoming-event filtering, ticket validation, authoritative price calculation, and cancellation seat restoration. The frontend production build also completes successfully with `npm run build`.
 
+## Render Deployment
+
+The repository includes a Docker-based `render.yaml` for a single free Render web service. It hosts the React app and API from one URL. The free tier has an ephemeral filesystem, so its SQLite data is reset whenever the service restarts, redeploys, or spins down; use it only as a demo deployment.
+
 ## Screenshots
 
 - [Desktop authentication screen](screenshots/01-authentication-screen.png)

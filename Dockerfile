@@ -18,5 +18,5 @@ COPY --from=frontend-build /app/frontend/dist ./public
 ENV NODE_ENV=production
 EXPOSE 10000
 
-# The Render persistent disk holds the SQLite database at /var/data.
+# On Render's Free plan, SQLite is recreated after a restart or redeploy.
 CMD ["sh", "-c", "npx prisma db push --skip-generate && node dist/server.js"]
