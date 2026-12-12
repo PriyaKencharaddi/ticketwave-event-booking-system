@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String
+  email     String    @unique
+  password  String
+  role      String    @default("USER")
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+}
+
+model Event {
+  id             Int       @id @default(autoincrement())
+  eventCode      String    @unique
+  name           String
+  description    String    @default("Live scheduled showcase in the TicketWave 3D Studio amphitheater.")
+  venue          String
+  category       String
+  dateTime       DateTime
+  ticketPrice    Float
+  seatsAvailable Int
+  totalSeats     Int       @default(240)
+  bookings       Booking[]
+  createdAt      DateTime  @default(now())
+}
+
+model Booking {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  eventId    Int
+  tickets    Int
+  totalPrice Float
+  seatsLabel String   @default("Section B1")
+  status     String   @default("CONFIRMED")
+  bookedAt   DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+  event      Event    @relation(fields: [eventId], references: [id])
+}
