@@ -68,6 +68,16 @@ describe('Bookings API (/api/bookings & /api/events/:id/book)', () => {
     expect(event?.seatsAvailable).toBe(7);
   });
 
+  it('always records the event ticket price, not a client-supplied price', async () => {
+    const res = await request(app)
+      .post(`/api/events/${eventId}/book`)
+      .set('Authorization', `Bearer ${userToken}`)
+      .send({ tickets: 2, unitPrice: 1 });
+
+    expect(res.status).toBe(201);
+    expect(res.body.totalPrice).toBe(3000);
+  });
+
   it('rejects fractional, zero, or excess ticket counts without changing seats', async () => {
     const bad1 = await request(app)
       .post(`/api/events/${eventId}/book`)

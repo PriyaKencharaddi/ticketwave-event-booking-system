@@ -9,7 +9,6 @@ export class BookingController {
         req.user!.id,
         Number(req.params.id),
         req.body.tickets,
-        req.body.unitPrice,
         req.body.seatsLabel
       );
       res.status(201).json(booking);

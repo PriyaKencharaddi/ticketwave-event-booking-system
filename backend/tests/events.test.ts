@@ -78,4 +78,25 @@ describe('Events API (/api/events)', () => {
     expect(res.body.length).toBe(1);
     expect(res.body[0].eventCode).toBe('EVT-2026-NEON');
   });
+
+  it('lists only events that have not yet started', async () => {
+    await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send(sampleEvent);
+
+    await prisma.event.create({
+      data: {
+        ...sampleEvent,
+        eventCode: 'EVT-PAST-01',
+        dateTime: new Date(Date.now() - 60_000),
+      },
+    });
+
+    const res = await request(app).get('/api/events');
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(1);
+    expect(res.body[0].eventCode).toBe('EVT-2026-NEON');
+  });
 });

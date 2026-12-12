@@ -66,10 +66,10 @@ export const api = {
     return request<ApiEvent[]>(`/events/search?${query}`);
   },
 
-  bookTickets: (eventId: number, tickets: number, unitPrice: number, seatsLabel: string) =>
+  bookTickets: (eventId: number, tickets: number, seatsLabel: string) =>
     request<ApiBooking>(`/events/${eventId}/book`, {
       method: 'POST',
-      body: JSON.stringify({ tickets, unitPrice, seatsLabel }),
+      body: JSON.stringify({ tickets, seatsLabel }),
     }),
 
   getMyBookings: () => request<ApiBooking[]>('/bookings/me'),

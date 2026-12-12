@@ -185,7 +185,6 @@ export default function App() {
     }
     if (!selectedEvent) return;
     const count = Math.max(1, selectedSeats.length || ticketQty);
-    const unitPrice = Math.round(selectedEvent.ticketPrice * ARENA_TIERS[selectedTierKey].multiplier);
     const tierName = ARENA_TIERS[selectedTierKey].name;
     const seatsLabel =
       selectedSeats.length > 0
@@ -193,7 +192,7 @@ export default function App() {
         : `${tierName} • ${count} Seat(s)`;
 
     try {
-      const booking = await api.bookTickets(selectedEvent.id, count, unitPrice, seatsLabel);
+      const booking = await api.bookTickets(selectedEvent.id, count, seatsLabel);
       setSelectedSeats([]);
       setTicketQty(1);
       setHoloBooking(booking);

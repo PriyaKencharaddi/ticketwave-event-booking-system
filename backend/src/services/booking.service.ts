@@ -5,7 +5,6 @@ export class BookingService {
     userId: number,
     eventId: number,
     tickets: number,
-    unitPriceOverride?: number,
     seatsLabel?: string
   ) {
     if (typeof tickets !== 'number' || !Number.isInteger(tickets) || tickets < 1) {
@@ -26,8 +25,9 @@ export class BookingService {
         throw { status: 400, message: 'Requested tickets exceed available seats' };
       }
 
-      const unitPrice = typeof unitPriceOverride === 'number' && unitPriceOverride > 0 ? unitPriceOverride : event.ticketPrice;
-      const totalPrice = unitPrice * tickets;
+      // The event price is authoritative. A client must never be able to
+      // lower a booking total by submitting its own unit price.
+      const totalPrice = event.ticketPrice * tickets;
 
       await tx.event.update({
         where: { id: eventId },

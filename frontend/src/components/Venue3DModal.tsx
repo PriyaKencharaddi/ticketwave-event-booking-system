@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { X, Sparkles } from 'lucide-react';
-import { EventItem } from '../api/client';
+import { ApiEvent } from '../api/client';
 
 interface Props {
-  event: EventItem;
+  event: ApiEvent;
   onClose: () => void;
   onConfirmBooking: (eventId: number, tickets: number) => Promise<void>;
 }
@@ -46,7 +45,8 @@ export default function Venue3DModal({ event, onClose, onConfirmBooking }: Props
             <p className="text-sm text-gray-500">{event.venue} • ₹{event.ticketPrice} / ticket</p>
           </div>
           <button onClick={onClose} className="p-2 rounded-full hover:bg-ivory">
-            <X className="w-5 h-5" />
+            <span aria-hidden="true">×</span>
+            <span className="sr-only">Close</span>
           </button>
         </div>
 
@@ -106,7 +106,7 @@ export default function Venue3DModal({ event, onClose, onConfirmBooking }: Props
             onClick={handleBook}
             className="w-full sm:w-auto px-6 py-3 rounded-xl bg-terracotta text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-50 hover:opacity-95"
           >
-            <Sparkles className="w-4 h-4" />
+            <span aria-hidden="true">✦</span>
             {submitting ? 'Confirming...' : `Confirm ${selectedSeats.length} Ticket(s)`}
           </button>
         </div>
