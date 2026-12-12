@@ -1,0 +1,22 @@
+FROM node:22-bookworm-slim AS frontend-build
+
+WORKDIR /app/frontend
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend ./
+RUN npm run build
+
+FROM node:22-bookworm-slim
+
+WORKDIR /app/backend
+COPY backend/package*.json ./
+RUN npm ci
+COPY backend ./
+RUN npx prisma generate && npm run build
+COPY --from=frontend-build /app/frontend/dist ./public
+
+ENV NODE_ENV=production
+EXPOSE 10000
+
+# The Render persistent disk holds the SQLite database at /var/data.
+CMD ["sh", "-c", "npx prisma db push --skip-generate && node dist/server.js"]

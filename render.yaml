@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ticketwave
+    runtime: docker
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_URL
+        value: file:/var/data/ticketwave.db
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: ticketwave-data
+      mountPath: /var/data
+      sizeGB: 1
