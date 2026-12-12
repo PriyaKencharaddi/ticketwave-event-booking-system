@@ -1106,13 +1106,9 @@
       position: relative;
       margin-top: 28px;
       padding: 16px;
-      border: 1px solid rgba(125, 85, 191, 0.24);
-      border-radius: 20px 20px 20px 6px;
-      background:
-        radial-gradient(circle at 90% 15%, rgba(255, 177, 198, 0.75), transparent 31%),
-        linear-gradient(135deg, rgba(227, 216, 255, 0.9), rgba(211, 244, 232, 0.88));
-      box-shadow: 4px 4px 0 rgba(45, 33, 69, 0.12);
-      transform: rotate(-1deg);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.64);
     }
 
     .pass-access-content {
@@ -1126,31 +1122,29 @@
       width: 50px;
       height: 50px;
       padding: 4px;
-      border: 1px solid rgba(117, 80, 165, 0.2);
-      border-radius: 10px;
-      box-shadow: 2px 2px 0 rgba(45, 33, 69, 0.11);
-      color: #2d2145;
-      transform: rotate(3deg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--sage-deep);
     }
 
     .pass-access-label {
       display: block;
       margin-bottom: 5px;
-      color: #7550a5;
+      color: var(--sage-deep);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .pass-access-panel strong {
-      color: #2d2145;
-      font-size: 17px;
+      color: var(--ink);
+      font-size: 15px;
     }
 
     .pass-access-panel p {
       margin-top: 5px;
-      color: #554b67;
+      color: var(--ink-muted);
       font-size: 12px;
       line-height: 1.45;
     }
@@ -1163,11 +1157,11 @@
     }
 
     .pass-access-features span {
-      padding: 5px 8px;
+      padding: 4px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(117, 80, 165, 0.16);
-      color: #5a3f83;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage-deep);
       font-size: 10px;
       font-weight: 700;
     }

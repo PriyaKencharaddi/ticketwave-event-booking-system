@@ -959,12 +959,12 @@ export default function App() {
 
                   <div className="pass-access-panel">
                     <div className="pass-access-content">
-                      <span className="pass-access-label">✦ Your next core memory</span>
-                      <strong>{regRole === 'ADMIN' && authTab === 'register' ? 'Run the show.' : 'Tap in. Catch the vibe.'}</strong>
+                      <span className="pass-access-label">Studio access</span>
+                      <strong>{regRole === 'ADMIN' && authTab === 'register' ? 'Organizer workspace' : 'Your event experience'}</strong>
                       <p>
                         {regRole === 'ADMIN' && authTab === 'register'
-                          ? 'Create moments people will post about.'
-                          : 'Find your people, claim your seat, and make the night count.'}
+                          ? 'Manage events, capacity, and guest experiences in one place.'
+                          : 'Discover live events, select your seats, and manage your bookings.'}
                       </p>
                     </div>
                     <svg className="pass-qr-mark" viewBox="0 0 64 64" role="img" aria-label="QR-style entry code">
@@ -975,9 +975,9 @@ export default function App() {
                       </g>
                     </svg>
                     <div className="pass-access-features">
-                      <span>✦ Live drops</span>
-                      <span>🎟️ Seat hunt</span>
-                      <span>⚡ Easy entry</span>
+                      <span>Live events</span>
+                      <span>Seat selection</span>
+                      <span>Digital entry</span>
                     </div>
                   </div>
                 </div>
