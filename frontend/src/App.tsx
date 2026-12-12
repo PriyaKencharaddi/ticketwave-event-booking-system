@@ -32,7 +32,7 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState<boolean>(() => !localStorage.getItem('ticketwave_token'));
   const [authTab, setAuthTab] = useState<'login' | 'register'>('login');
   const [regRole, setRegRole] = useState<'USER' | 'ADMIN'>('USER');
-  const [authForm, setAuthForm] = useState({ name: '', email: 'aarav@ticketwave.in', password: 'Password@1' });
+  const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' });
   const [authError, setAuthError] = useState('');
   const [showPwd, setShowPwd] = useState(false);
 
@@ -91,21 +91,6 @@ export default function App() {
   useEffect(() => {
     loadAll();
   }, [user]);
-
-  const handleQuickDemoLogin = async (email: string, password: string) => {
-    setAuthError('');
-    try {
-      const res = await api.login({ email, password });
-      localStorage.setItem('ticketwave_token', res.token);
-      localStorage.setItem('ticketwave_user', JSON.stringify(res.user));
-      setUser(res.user);
-      setAuthModalOpen(false);
-      if (res.user.role !== 'ADMIN' && activeTab === 'admin') setActiveTab('venue');
-      notify(`Switched account to ${res.user.name} (${res.user.role})`);
-    } catch (err: any) {
-      setAuthError(err.message);
-    }
-  };
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -809,26 +794,6 @@ export default function App() {
             <div className="auth-grid">
               <div className="ticket-auth-card">
                 <div className="ticket-auth-head">
-                  <div className="demo-pass-strip">
-                    <span style={{ fontWeight: 700, color: 'var(--ink-muted)' }}>1-Click Demo Passes:</span>
-                    <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
-                      <button
-                        type="button"
-                        className="btn-xs sage"
-                        onClick={() => handleQuickDemoLogin('aarav@ticketwave.in', 'Password@1')}
-                      >
-                        Aarav Sharma — User
-                      </button>
-                      <button
-                        type="button"
-                        className="btn-xs terra"
-                        onClick={() => handleQuickDemoLogin('admin@ticketwave.in', 'Admin@123')}
-                      >
-                        Admin — Organizer
-                      </button>
-                    </div>
-                  </div>
-
                   <div className="auth-tab-bar">
                     <button
                       type="button"
@@ -978,10 +943,10 @@ export default function App() {
                     <h2 style={{ fontSize: 21, fontWeight: 800, marginTop: 2 }}>
                       {authTab === 'register'
                         ? authForm.name || 'Your Engraved Name'
-                        : authForm.email.split('@')[0] || 'Aarav Sharma'}
+                        : authForm.email.split('@')[0] || 'Your Name'}
                     </h2>
                     <p style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 2 }}>
-                      {authForm.email || 'aarav@ticketwave.in'}
+                      {authForm.email || 'your@email.com'}
                     </p>
                   </div>
                 </div>
