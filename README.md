@@ -46,3 +46,4 @@ The backend test report is available in [TEST_REPORT.md](TEST_REPORT.md). The la
 - [3D Venue Map after sign-in](screenshots/03-3d-venue-map.png)
 - [Booking confirmation pass](screenshots/04-booking-confirmation.png)
 - [My Bookings view](screenshots/05-my-bookings.png)
+- [Admin Venue & Event Portal](screenshots/06-admin-portal.png)
