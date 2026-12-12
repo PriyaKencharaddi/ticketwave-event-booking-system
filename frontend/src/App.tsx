@@ -958,13 +958,22 @@ export default function App() {
                   </div>
 
                   <div className="pass-access-panel">
-                    <span className="pass-access-label">✦ Your next core memory</span>
-                    <strong>{regRole === 'ADMIN' && authTab === 'register' ? 'Run the show.' : 'Tap in. Catch the vibe.'}</strong>
-                    <p>
-                      {regRole === 'ADMIN' && authTab === 'register'
-                        ? 'Create moments people will post about.'
-                        : 'Find your people, claim your seat, and make the night count.'}
-                    </p>
+                    <div className="pass-access-content">
+                      <span className="pass-access-label">✦ Your next core memory</span>
+                      <strong>{regRole === 'ADMIN' && authTab === 'register' ? 'Run the show.' : 'Tap in. Catch the vibe.'}</strong>
+                      <p>
+                        {regRole === 'ADMIN' && authTab === 'register'
+                          ? 'Create moments people will post about.'
+                          : 'Find your people, claim your seat, and make the night count.'}
+                      </p>
+                    </div>
+                    <svg className="pass-qr-mark" viewBox="0 0 64 64" role="img" aria-label="QR-style entry code">
+                      <rect width="64" height="64" rx="7" fill="white" />
+                      <g fill="currentColor">
+                        <path d="M5 5h18v18H5zM8 8v12h12V8zM11 11h6v6h-6zM41 5h18v18H41zM44 8v12h12V8zM47 11h6v6h-6zM5 41h18v18H5zM8 44v12h12V44zM11 47h6v6h-6z" />
+                        <path d="M28 6h5v5h-5zM28 16h6v5h-6zM36 11h4v7h-4zM27 27h6v6h-6zM36 27h5v5h-5zM44 27h6v6h-6zM29 37h4v5h-4zM37 36h6v6h-6zM46 37h5v5h-5zM27 46h6v5h-6zM36 47h5v7h-5zM45 47h7v5h-7zM54 38h5v9h-5zM28 56h11v3H28zM43 55h4v4h-4zM52 53h7v6h-7z" />
+                      </g>
+                    </svg>
                     <div className="pass-access-features">
                       <span>✦ Live drops</span>
                       <span>🎟️ Seat hunt</span>
