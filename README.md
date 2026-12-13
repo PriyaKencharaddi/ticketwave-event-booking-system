@@ -1,6 +1,10 @@
 # TicketWave 3D Studio — Event Ticket Booking System (Incubyte TDD Kata)
 
-Full-stack **Event Ticket Booking System** built with **Node.js, TypeScript, Express, Prisma (SQLite), Jest/Supertest** and a **React + TypeScript + Tailwind CSS** SPA featuring the **360° Interactive 3D Amphitheater Canvas**, tiered pricing (**VIP Zone A**, **Section B1**, **General Admission**), **1-Click Demo Passes**, and **Holographic Digital Ticket Passes**.
+Full-stack **Event Ticket Booking System** built with **Node.js, TypeScript, Express, Prisma (SQLite), Jest/Supertest** and a **React + TypeScript + Tailwind CSS** SPA featuring the **360° Interactive 3D Amphitheater Canvas**, tiered pricing (**VIP Zone A**, **Section B1**, **General Admission**), digital entry passes, and **Holographic Digital Ticket Passes**.
+
+## Repository
+
+https://github.com/PriyaKencharaddi/ticketwave-event-booking-system
 
 ## One-Command Automated Setup
 - **Windows (PowerShell):**
