@@ -45,7 +45,11 @@ The backend test report is available in [TEST_REPORT.md](TEST_REPORT.md). The la
 
 ## Render Deployment
 
-The repository includes a Docker-based `render.yaml` for a single free Render web service. It hosts the React app and API from one URL. The free tier has an ephemeral filesystem, so its SQLite data is reset whenever the service restarts, redeploys, or spins down; use it only as a demo deployment.
+**Live demo:** https://ticketwave-5k5z.onrender.com
+
+The repository includes a Docker-based `render.yaml` for a single free Render web service. It hosts the React app and API from one URL. The deployment was verified on Render from commit `55e1267`.
+
+The free tier has an ephemeral filesystem, so its SQLite data is reset whenever the service restarts, redeploys, or spins down; use it only as a demo deployment. After inactivity, the free service can take around 50 seconds to wake up for the first request.
 
 ## Screenshots
 
